@@ -7,9 +7,9 @@ class CarrinhoScreen extends StatefulWidget {
   final int userId;
 
   const CarrinhoScreen({
-    Key? key,
+    super.key,
     required this.userId,
-  }) : super(key: key);
+  });
 
   @override
   State<CarrinhoScreen> createState() => _CarrinhoScreenState();

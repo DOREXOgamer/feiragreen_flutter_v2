@@ -6,7 +6,7 @@ import 'package:meu_projeto_integrador/database/seed_data.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await DatabaseHelper.instance.database;
-  await SeedData.seedDatabase(); // Popula o banco de dados
+  await SeedData.seedDatabase(); 
   runApp(const MyApp());
 }
 

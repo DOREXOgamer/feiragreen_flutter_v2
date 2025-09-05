@@ -4,7 +4,7 @@ import 'package:meu_projeto_integrador/screens/register_screen.dart';
 import 'package:meu_projeto_integrador/screens/home_screen.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({Key? key}) : super(key: key);
+  const LoginScreen({super.key});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -15,6 +15,8 @@ class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _senhaController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
   String _errorMessage = '';
+  // Variável de estado para controlar a visibilidade da senha.
+  bool _isPasswordObscured = true;
 
   Future<void> _login() async {
     if (!_formKey.currentState!.validate()) return;
@@ -94,13 +96,27 @@ class _LoginScreenState extends State<LoginScreen> {
                     const SizedBox(height: 16),
                     TextFormField(
                       controller: _senhaController,
-                      obscureText: true,
+                      obscureText: _isPasswordObscured,
                       decoration: InputDecoration(
                         labelText: 'Senha',
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
                           borderSide:
                               const BorderSide(color: Color(0xFF2E7D32)),
+                        ),
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            // Muda o ícone baseado no estado de visibilidade
+                            _isPasswordObscured
+                                ? Icons.visibility_off
+                                : Icons.visibility,
+                          ),
+                          onPressed: () {
+                            // Atualiza o estado para mostrar/ocultar a senha
+                            setState(() {
+                              _isPasswordObscured = !_isPasswordObscured;
+                            });
+                          },
                         ),
                       ),
                       validator: (value) {

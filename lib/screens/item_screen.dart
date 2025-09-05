@@ -7,12 +7,12 @@ class ItemScreen extends StatelessWidget {
   final String imagemUrl;
 
   const ItemScreen({
-    Key? key,
+    super.key,
     required this.nome,
     required this.descricao,
     required this.preco,
     required this.imagemUrl,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

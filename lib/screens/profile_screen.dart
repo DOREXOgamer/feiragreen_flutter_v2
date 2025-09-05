@@ -6,7 +6,7 @@ import 'package:meu_projeto_integrador/screens/product_management_screen.dart';
 class ProfileScreen extends StatefulWidget {
   final Map<String, dynamic> user;
 
-  const ProfileScreen({Key? key, required this.user}) : super(key: key);
+  const ProfileScreen({super.key, required this.user});
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();

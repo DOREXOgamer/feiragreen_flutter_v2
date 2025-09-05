@@ -3,7 +3,7 @@ import 'package:meu_projeto_integrador/database/database_helper.dart';
 import 'package:meu_projeto_integrador/screens/login_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
-  const RegisterScreen({Key? key}) : super(key: key);
+  const RegisterScreen({super.key});
 
   @override
   State<RegisterScreen> createState() => _RegisterScreenState();
@@ -13,9 +13,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final TextEditingController _nomeController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _senhaController = TextEditingController();
-  final TextEditingController _confirmarSenhaController = TextEditingController();
+  final TextEditingController _confirmarSenhaController =
+      TextEditingController();
   final _formKey = GlobalKey<FormState>();
   String _errorMessage = '';
+  // Variáveis de estado para controlar a visibilidade das senhas.
+  bool _isPasswordObscured = true;
+  bool _isConfirmPasswordObscured = true;
 
   Future<void> _register() async {
     if (!_formKey.currentState!.validate()) return;
@@ -91,15 +95,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           labelText: 'Nome',
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
-                            borderSide: const BorderSide(color: Color(0xFF2E7D32)),
+                            borderSide:
+                                const BorderSide(color: Color(0xFF2E7D32)),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
-                            borderSide: const BorderSide(color: Color(0xFF2E7D32)),
+                            borderSide:
+                                const BorderSide(color: Color(0xFF2E7D32)),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
-                            borderSide: const BorderSide(color: Color(0xFF2E7D32), width: 2),
+                            borderSide: const BorderSide(
+                                color: Color(0xFF2E7D32), width: 2),
                           ),
                         ),
                         validator: (value) {
@@ -116,15 +123,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           labelText: 'Email',
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
-                            borderSide: const BorderSide(color: Color(0xFF2E7D32)),
+                            borderSide:
+                                const BorderSide(color: Color(0xFF2E7D32)),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
-                            borderSide: const BorderSide(color: Color(0xFF2E7D32)),
+                            borderSide:
+                                const BorderSide(color: Color(0xFF2E7D32)),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
-                            borderSide: const BorderSide(color: Color(0xFF2E7D32), width: 2),
+                            borderSide: const BorderSide(
+                                color: Color(0xFF2E7D32), width: 2),
                           ),
                         ),
                         validator: (value) {
@@ -140,20 +150,37 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       const SizedBox(height: 16),
                       TextFormField(
                         controller: _senhaController,
-                        obscureText: true,
+                        obscureText: _isPasswordObscured,
                         decoration: InputDecoration(
                           labelText: 'Senha',
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
-                            borderSide: const BorderSide(color: Color(0xFF2E7D32)),
+                            borderSide:
+                                const BorderSide(color: Color(0xFF2E7D32)),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
-                            borderSide: const BorderSide(color: Color(0xFF2E7D32)),
+                            borderSide:
+                                const BorderSide(color: Color(0xFF2E7D32)),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
-                            borderSide: const BorderSide(color: Color(0xFF2E7D32), width: 2),
+                            borderSide: const BorderSide(
+                                color: Color(0xFF2E7D32), width: 2),
+                          ),
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              // Muda o ícone baseado no estado de visibilidade
+                              _isPasswordObscured
+                                  ? Icons.visibility_off
+                                  : Icons.visibility,
+                            ),
+                            onPressed: () {
+                              // Atualiza o estado para mostrar/ocultar a senha
+                              setState(() {
+                                _isPasswordObscured = !_isPasswordObscured;
+                              });
+                            },
                           ),
                         ),
                         validator: (value) {
@@ -169,20 +196,38 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       const SizedBox(height: 16),
                       TextFormField(
                         controller: _confirmarSenhaController,
-                        obscureText: true,
+                        obscureText: _isConfirmPasswordObscured,
                         decoration: InputDecoration(
                           labelText: 'Confirmar Senha',
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
-                            borderSide: const BorderSide(color: Color(0xFF2E7D32)),
+                            borderSide:
+                                const BorderSide(color: Color(0xFF2E7D32)),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
-                            borderSide: const BorderSide(color: Color(0xFF2E7D32)),
+                            borderSide:
+                                const BorderSide(color: Color(0xFF2E7D32)),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
-                            borderSide: const BorderSide(color: Color(0xFF2E7D32), width: 2),
+                            borderSide: const BorderSide(
+                                color: Color(0xFF2E7D32), width: 2),
+                          ),
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              // Muda o ícone baseado no estado de visibilidade
+                              _isConfirmPasswordObscured
+                                  ? Icons.visibility_off
+                                  : Icons.visibility,
+                            ),
+                            onPressed: () {
+                              // Atualiza o estado para mostrar/ocultar a senha
+                              setState(() {
+                                _isConfirmPasswordObscured =
+                                    !_isConfirmPasswordObscured;
+                              });
+                            },
                           ),
                         ),
                         validator: (value) {
@@ -203,7 +248,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         onPressed: _register,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFF2E7D32),
-                          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 32, vertical: 12),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),

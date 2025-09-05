@@ -5,7 +5,7 @@ import 'package:meu_projeto_integrador/models/product_model.dart';
 class ProductManagementScreen extends StatefulWidget {
   final int userId;
 
-  const ProductManagementScreen({Key? key, required this.userId}) : super(key: key);
+  const ProductManagementScreen({super.key, required this.userId});
 
   @override
   State<ProductManagementScreen> createState() => _ProductManagementScreenState();
@@ -60,7 +60,7 @@ class _ProductManagementScreenState extends State<ProductManagementScreen> {
                   decoration: const InputDecoration(labelText: 'URL da Imagem'),
                 ),
                 DropdownButtonFormField<String>(
-                  value: selectedCategoria,
+                  initialValue: selectedCategoria,
                   decoration: const InputDecoration(labelText: 'Categoria'),
                   items: const [
                     DropdownMenuItem(value: 'Fruta', child: Text('Frutas')),

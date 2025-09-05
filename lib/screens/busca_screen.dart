@@ -5,7 +5,7 @@ import 'package:meu_projeto_integrador/database/database_helper.dart';
 import 'package:meu_projeto_integrador/models/product_model.dart';
 
 class BuscaScreen extends StatefulWidget {
-  const BuscaScreen({Key? key}) : super(key: key);
+  const BuscaScreen({super.key});
 
   @override
   State<BuscaScreen> createState() => _BuscaScreenState();

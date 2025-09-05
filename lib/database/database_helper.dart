@@ -1,6 +1,7 @@
-import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'dart:io';
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 class DatabaseHelper {
   static final DatabaseHelper instance = DatabaseHelper._privateConstructor();
@@ -11,9 +12,12 @@ class DatabaseHelper {
   Future<Database> get database async {
     if (_database != null) return _database!;
 
-    // Inicializar sqflite ffi para desktop
-    sqfliteFfiInit();
-    databaseFactory = databaseFactoryFfi;
+    // Inicializar sqflite ffi apenas para plataformas desktop
+    if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {
+      sqfliteFfiInit();
+      databaseFactory = databaseFactoryFfi;
+    }
+    // Para plataformas móveis (Android, iOS), usar o sqflite padrão
 
     _database = await _initDatabase();
     return _database!;
@@ -253,9 +257,5 @@ class DatabaseHelper {
   Future<int> insertTodo(Map<String, dynamic> todo) async {
     return await _database!
         .insert('todos', todo, conflictAlgorithm: ConflictAlgorithm.replace);
-  }
-
-  Future<int> deleteAllTodos() async {
-    return await _database!.delete('todos');
   }
 }
